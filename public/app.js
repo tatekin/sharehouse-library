@@ -17,8 +17,9 @@ function showMessage(text, kind = "error") {
   showMessage.timer = setTimeout(() => (messageEl.hidden = true), 4000);
 }
 
-// PRのプレビューURL（<バージョン>-sharehouse-library.〜.workers.dev）では注意を出す
-if (/^[^.]+-sharehouse-library\./.test(location.hostname)) {
+// 本番（sharehouse-library.〜.workers.dev）以外の workers.dev、つまりPRのプレビューでは注意を出す
+const { hostname } = location;
+if (hostname.endsWith(".workers.dev") && !hostname.startsWith("sharehouse-library.")) {
   $("#preview-banner").hidden = false;
 }
 

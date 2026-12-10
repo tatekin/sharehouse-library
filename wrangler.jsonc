@@ -20,5 +20,16 @@
       "migrations_dir": "migrations"
     }
   ],
+  // PRごとのプレビュー（Workers Buildsが npx wrangler preview で作る）の設定。
+  // プレビューも本番と同じDBを使う（画面に「本番のデータが変わります」の帯を出して注意する）
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "sharehouse-library",
+        "database_id": "8c32c043-1443-4310-a517-73dd9dba332c"
+      }
+    ]
+  },
   "observability": { "enabled": true }
 }
