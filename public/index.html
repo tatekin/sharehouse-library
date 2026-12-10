@@ -35,16 +35,8 @@
       <details id="add-panel">
         <summary><h2>本を登録する</h2></summary>
         <form id="add-form">
-          <label>ISBN（任意・入れると自動入力）
-            <span class="row">
-              <input name="isbn" inputmode="numeric" maxlength="17" placeholder="978…">
-              <button type="button" id="lookup">検索</button>
-            </span>
-          </label>
           <label>タイトル<input name="title" required maxlength="200"></label>
           <label>著者<input name="author" maxlength="200"></label>
-          <input name="coverUrl" type="hidden">
-          <img id="cover-preview" class="cover-preview" alt="" hidden>
           <label>持ち主のニックネーム<input name="owner" required maxlength="30"></label>
           <button type="submit" class="primary">登録する</button>
         </form>

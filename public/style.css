@@ -75,7 +75,6 @@ summary { cursor: pointer; }
 form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--sub); }
 .row { display: flex; gap: 8px; }
-.cover-preview { width: 80px; border-radius: 4px; }
 .book .actions { display: flex; gap: 6px; }
 button.link { border-color: transparent; color: var(--sub); padding: 8px; }
 button.danger { border-color: var(--busy); color: var(--busy); }
@@ -84,9 +83,10 @@ button.danger { border-color: var(--busy); color: var(--busy); }
   background: var(--busy); color: #fff;
 }
 dialog {
-  border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px;
+  border: 1px solid var(--line); border-radius: 12px; padding: 0;
   width: min(440px, calc(100vw - 32px)); background: var(--card); color: var(--ink);
 }
+dialog form { margin: 0; padding: 16px 20px; }
 dialog::backdrop { background: rgb(20 33 61 / 0.4); }
 .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .dialog-actions .spacer { flex: 1; }
