@@ -15,7 +15,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  /* system-ui を先頭にすると、LinuxやAndroidで中国語用のフォントが選ばれ漢字の字形が崩れるため、日本語フォントを明示する */
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
   line-height: 1.6;
 }
 header, main { max-width: 720px; margin: 0 auto; padding: 16px; }

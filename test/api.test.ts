@@ -29,7 +29,7 @@ const send = (method: string, path: string, body?: unknown) =>
 const findBook = async (id: number) => (await getBooks()).find((b) => b.id === id);
 
 const addBook = async (title = "星の王子さま") => {
-  const res = await post("/api/books", { title, owner: "ささき" });
+  const res = await post("/api/books", { title, owner: "たろう" });
   expect(res.status).toBe(201);
   return ((await res.json()) as { id: number }).id;
 };
@@ -43,7 +43,7 @@ describe("本の登録", () => {
   });
 
   it("タイトルがないと登録できない", async () => {
-    const res = await post("/api/books", { owner: "ささき" });
+    const res = await post("/api/books", { owner: "たろう" });
     expect(res.status).toBe(400);
   });
 });
@@ -105,7 +105,7 @@ describe("本の編集・削除", () => {
 
   it("タイトルを空にはできない", async () => {
     const id = await addBook();
-    expect((await send("PATCH", `/api/books/${id}`, { title: "", owner: "ささき" })).status).toBe(400);
+    expect((await send("PATCH", `/api/books/${id}`, { title: "", owner: "たろう" })).status).toBe(400);
   });
 
   it("削除すると一覧から消えるが、本と貸出記録の行は残る", async () => {
@@ -150,13 +150,13 @@ describe("書き込みすぎ対策", () => {
 
   it("1分間に登録しすぎると429になる", async () => {
     await seedBooks(LIMITS.booksPerMinute);
-    const res = await post("/api/books", { title: "あふれる本", owner: "ささき" });
+    const res = await post("/api/books", { title: "あふれる本", owner: "たろう" });
     expect(res.status).toBe(429);
   });
 
   it("登録できる冊数には上限がある", async () => {
     await seedBooks(LIMITS.maxBooks, "datetime('now', '-1 hour')");
-    const res = await post("/api/books", { title: "あふれる本", owner: "ささき" });
+    const res = await post("/api/books", { title: "あふれる本", owner: "たろう" });
     expect(res.status).toBe(400);
   });
 
