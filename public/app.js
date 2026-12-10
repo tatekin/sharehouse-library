@@ -128,6 +128,11 @@ function openEditor(book) {
 
 $("#edit-cancel").addEventListener("click", () => editDialog.close());
 
+// モーダルの外側（背景）をクリックしたら閉じる。中身はformが覆っているので、dialog自体に当たるのは背景だけ
+editDialog.addEventListener("click", (event) => {
+  if (event.target === editDialog) editDialog.close();
+});
+
 editForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(editForm));
@@ -154,55 +159,7 @@ $("#delete-book").addEventListener("click", async () => {
   load();
 });
 
-// ISBNから書誌情報を取得（openBD → Google Books の順に試す）
-async function lookupIsbn(isbn) {
-  const clean = isbn.replace(/[^0-9Xx]/g, "");
-  if (!clean) return null;
-  try {
-    const res = await fetch(`https://api.openbd.jp/v1/get?isbn=${clean}`);
-    const [item] = await res.json();
-    if (item?.summary?.title) {
-      return {
-        title: item.summary.title,
-        author: item.summary.author ?? "",
-        coverUrl: item.summary.cover?.startsWith("https://") ? item.summary.cover : "",
-      };
-    }
-  } catch {}
-  try {
-    const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${clean}`);
-    const data = await res.json();
-    const info = data.items?.[0]?.volumeInfo;
-    if (info?.title) {
-      const thumb = info.imageLinks?.thumbnail ?? "";
-      return {
-        title: info.title,
-        author: (info.authors ?? []).join("、"),
-        coverUrl: thumb.replace(/^http:\/\//, "https://"),
-      };
-    }
-  } catch {}
-  return null;
-}
-
 const form = $("#add-form");
-const preview = $("#cover-preview");
-
-$("#lookup").addEventListener("click", async (event) => {
-  const button = event.currentTarget;
-  button.disabled = true;
-  const found = await lookupIsbn(form.isbn.value);
-  button.disabled = false;
-  if (!found) {
-    showMessage("本が見つかりませんでした。手入力してください");
-    return;
-  }
-  form.title.value = found.title;
-  form.author.value = found.author;
-  form.coverUrl.value = found.coverUrl;
-  preview.src = found.coverUrl;
-  preview.hidden = !found.coverUrl;
-});
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -210,7 +167,6 @@ form.addEventListener("submit", async (event) => {
   try {
     await api("/api/books", { method: "POST", body: JSON.stringify(data) });
     form.reset();
-    preview.hidden = true;
     form.owner.value = nicknameInput.value.trim();
     showMessage("登録しました", "info");
     load();
